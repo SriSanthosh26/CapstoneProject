@@ -1,0 +1,172 @@
+<div class="register-container">
+  <div class="register-card">
+    <div class="register-header">
+      <div class="logo">🛒</div>
+      <h1>Create Account</h1>
+      <p>Join E-Shop today</p>
+    </div>
+
+    <form (ngSubmit)="onSubmit()" class="register-form">
+      <div class="alert alert-danger" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="firstName" class="form-label">First Name *</label>
+          <input
+            type="text"
+            id="firstName"
+            class="form-control"
+            [class.is-invalid]="touched['firstName'] && fieldErrors['firstName']"
+            [(ngModel)]="formData.firstName"
+            name="firstName"
+            placeholder="First name"
+            (blur)="onFieldBlur('firstName')"
+            required
+          />
+          <div class="invalid-feedback" *ngIf="touched['firstName'] && fieldErrors['firstName']">
+            {{ fieldErrors['firstName'] }}
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="lastName" class="form-label">Last Name *</label>
+          <input
+            type="text"
+            id="lastName"
+            class="form-control"
+            [class.is-invalid]="touched['lastName'] && fieldErrors['lastName']"
+            [(ngModel)]="formData.lastName"
+            name="lastName"
+            placeholder="Last name"
+            (blur)="onFieldBlur('lastName')"
+            required
+          />
+          <div class="invalid-feedback" *ngIf="touched['lastName'] && fieldErrors['lastName']">
+            {{ fieldErrors['lastName'] }}
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="username" class="form-label">Username *</label>
+        <input
+          type="text"
+          id="username"
+          class="form-control"
+          [class.is-invalid]="touched['username'] && fieldErrors['username']"
+          [(ngModel)]="formData.username"
+          name="username"
+          placeholder="Choose a username"
+          (blur)="onFieldBlur('username')"
+          required
+        />
+        <div class="invalid-feedback" *ngIf="touched['username'] && fieldErrors['username']">
+          {{ fieldErrors['username'] }}
+        </div>
+        <small class="form-hint" *ngIf="!fieldErrors['username']">3-50 characters, letters, numbers, and underscores only</small>
+      </div>
+
+      <div class="form-group">
+        <label for="email" class="form-label">Email *</label>
+        <input
+          type="email"
+          id="email"
+          class="form-control"
+          [class.is-invalid]="touched['email'] && fieldErrors['email']"
+          [(ngModel)]="formData.email"
+          name="email"
+          placeholder="Enter your email"
+          (blur)="onFieldBlur('email')"
+          required
+        />
+        <div class="invalid-feedback" *ngIf="touched['email'] && fieldErrors['email']">
+          {{ fieldErrors['email'] }}
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="password" class="form-label">Password *</label>
+          <input
+            type="password"
+            id="password"
+            class="form-control"
+            [class.is-invalid]="touched['password'] && fieldErrors['password']"
+            [(ngModel)]="formData.password"
+            name="password"
+            placeholder="Create password"
+            (blur)="onFieldBlur('password')"
+            required
+          />
+          <div class="invalid-feedback" *ngIf="touched['password'] && fieldErrors['password']">
+            {{ fieldErrors['password'] }}
+          </div>
+          <small class="form-hint" *ngIf="!fieldErrors['password']">Min 6 chars, 1 uppercase, 1 number, 1 symbol</small>
+        </div>
+
+        <div class="form-group">
+          <label for="confirmPassword" class="form-label">Confirm Password *</label>
+          <input
+            type="password"
+            id="confirmPassword"
+            class="form-control"
+            [class.is-invalid]="touched['confirmPassword'] && fieldErrors['confirmPassword']"
+            [(ngModel)]="confirmPassword"
+            name="confirmPassword"
+            placeholder="Confirm password"
+            (blur)="onFieldBlur('confirmPassword')"
+            required
+          />
+          <div class="invalid-feedback" *ngIf="touched['confirmPassword'] && fieldErrors['confirmPassword']">
+            {{ fieldErrors['confirmPassword'] }}
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="phone" class="form-label">Phone</label>
+        <input
+          type="tel"
+          id="phone"
+          class="form-control"
+          [class.is-invalid]="touched['phone'] && fieldErrors['phone']"
+          [(ngModel)]="formData.phone"
+          name="phone"
+          placeholder="Enter phone number"
+          (blur)="onFieldBlur('phone')"
+        />
+        <div class="invalid-feedback" *ngIf="touched['phone'] && fieldErrors['phone']">
+          {{ fieldErrors['phone'] }}
+        </div>
+        <small class="form-hint" *ngIf="!fieldErrors['phone']">Optional - 10 digits</small>
+      </div>
+
+      <div class="form-group">
+        <label for="address" class="form-label">Address</label>
+        <textarea
+          id="address"
+          class="form-control"
+          [(ngModel)]="formData.address"
+          name="address"
+          placeholder="Enter your address"
+          rows="3"
+        ></textarea>
+      </div>
+
+      <button 
+        type="submit" 
+        class="btn btn-primary btn-block"
+        [disabled]="isLoading"
+      >
+        <span *ngIf="!isLoading">Create Account</span>
+        <span *ngIf="isLoading">Creating account...</span>
+      </button>
+    </form>
+
+    <div class="register-footer">
+      <p>Already have an account? <a routerLink="/">Sign in</a></p>
+    </div>
+  </div>
+</div>
